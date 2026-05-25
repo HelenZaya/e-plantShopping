@@ -7,11 +7,17 @@ import { selectCartCount } from './CartSlice.jsx';
 
 function App() {
   const [page, setPage] = useState('home');
+  const [showProductList, setShowProductList] = useState(false);
   const cartCount = useSelector(selectCartCount);
 
   const navigate = (nextPage) => {
     setPage(nextPage);
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleGetStarted = () => {
+    setShowProductList(true);
+    navigate('plants');
   };
 
   return (
@@ -43,7 +49,7 @@ function App() {
                 Bring home fresh, calming greenery with curated indoor plants,
                 practical care notes, and a simple shopping cart experience.
               </p>
-              <button className="primary-button" type="button" onClick={() => navigate('plants')}>
+              <button className="primary-button" type="button" onClick={handleGetStarted}>
                 Get Started
               </button>
             </div>

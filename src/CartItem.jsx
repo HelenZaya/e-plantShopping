@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import {
   removeItem,
@@ -9,6 +10,7 @@ import {
 
 function CartItem({ setPage }) {
   const dispatch = useDispatch();
+  const [showCheckoutMessage, setShowCheckoutMessage] = useState(false);
   const items = useSelector(selectCartItems);
   const cartCount = useSelector(selectCartCount);
   const cartTotal = useSelector(selectCartTotal);
@@ -105,11 +107,21 @@ function CartItem({ setPage }) {
             <button
               className="primary-button"
               type="button"
-              onClick={() => window.alert('Coming Soon')}
+              onClick={() => setShowCheckoutMessage(true)}
             >
               Checkout
             </button>
           </div>
+
+          {showCheckoutMessage && (
+            <div className="empty-cart" style={{ marginTop: '16px', textAlign: 'center' }}>
+              <h3>Coming Soon!</h3>
+              <p>Our checkout feature is coming soon. Thank you for shopping with Paradise Nursery!</p>
+              <button className="secondary-button" type="button" onClick={() => setShowCheckoutMessage(false)}>
+                Continue Shopping
+              </button>
+            </div>
+          )}
         </>
       )}
     </main>
